@@ -1,5 +1,6 @@
 from websockets.asyncio.server import serve, ServerConnection
 from board_state import BoardState
+import json
 
 
 class UI:
@@ -8,13 +9,14 @@ class UI:
         self.port = port
         self.ws: ServerConnection = None
 
-    async def start(self):
+    async def setup(self):
         self.server = await serve(
             self.new_connection_handler,
             self.host,
             self.port,
         )
 
+    async def run(self):
         await self.server.serve_forever()
 
     async def new_connection_handler(self, websocket: ServerConnection):
@@ -26,7 +28,11 @@ class UI:
 
     async def update(self, board_state: BoardState):
         if not self.ws:
-            print("UI has not been connected to yet, please run UI.start() first.")
+            print(
+                "UI is not connected to a frontend yet, please connect a new websocket connection. "
+            )
             return
 
-        await self.ws.send({"type": "state_update", "state": board_state.raw()})
+        await self.ws.send(
+            json.dumps({"type": "state_update", "state": board_state.raw()})
+        )
