@@ -2,26 +2,24 @@ import asyncio
 from board import Board
 from UI import UI
 from valkyrie import Valkyrie
+from color import Color
 
 START_FEN = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RRRQKBNR b KQkq e3 0 1"
 
 COLORS = {
-    "w": "w",
-    "white": "w",
-    "b": "b",
-    "black": "b",
+    "w": Color.WHITE,
+    "white": Color.WHITE,
+    "b": Color.BLACK,
+    "black": Color.BLACK,
 }
 
 
 async def play_game_against_itself(ui: UI, engine: Valkyrie, board: Board):
-    current_color = board.turn
-
     while True:
-        move = engine.best_move(board, current_color)
+        move = engine.best_move(board, board.color)
         board.do_move_blindly(move)
 
-        current_color = "b" if current_color == "w" else "w"
-        board.turn = current_color
+        board.color = board.color.opposite()
 
         await ui.update(board.get_state())
         await asyncio.sleep(0.5)

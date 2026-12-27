@@ -5,6 +5,7 @@ from board_state import BoardState
 from square import Square
 from move import Move
 from piece import PieceTypes
+from color import Color
 
 
 def algebraic_to_index(alg: str):
@@ -24,7 +25,7 @@ class Board:
             ]
             for rank in range(8, 0, -1)
         ]
-        self.turn = None
+        self.color = None
         self.castle_status = None
         self.en_passant_target = None
         self.halfmoves = None
@@ -33,7 +34,7 @@ class Board:
     def load_from_fen(self, fen: str):
         # rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
         pos, color, castle_status, en_passant_target, halfmoves, fullmoves = fen.split()
-        self.turn = color
+        self.color = Color(color)
         self.castle_status = castle_status
         self.en_passant_target = en_passant_target
         self.halfmoves = halfmoves
@@ -47,7 +48,7 @@ class Board:
                     c += int(char)
                     continue
 
-                color = "w" if char.isupper() else "b"
+                color = Color.WHITE if char.isupper() else Color.BLACK
                 self.board[r][c].piece = PieceTypes[char.lower()](color)
                 c += 1
 
@@ -75,7 +76,7 @@ class Board:
             rows.append(compressed)
 
         return (
-            f"{'/'.join(rows)} {self.turn} {self.castle_status} "
+            f"{'/'.join(rows)} {self.color} {self.castle_status} "
             f"{self.en_passant_target} {self.halfmoves} {self.fullmoves}"
         )
 
@@ -85,7 +86,7 @@ class Board:
     def _sq(self, index: int) -> Square:
         return self.board[7 - index // 8][index % 8]
 
-    def get_all_pseudo_legal_moves(self, color: str) -> list[Move]:
+    def get_all_pseudo_legal_moves(self, color: Color) -> list[Move]:
         filtered_squares = [
             square
             for row in self.board
@@ -108,6 +109,9 @@ class Board:
 
         return moves
 
+    def get_all_legal_moves(self, color: Color) -> list[Move]:
+        pass
+
     def _is_valid_pl_move(self, move: Move) -> bool:
 
         # move has to begin from a piece
@@ -125,7 +129,7 @@ class Board:
         move.to.piece = move.frm.piece
         move.frm.piece = None
 
-        self.turn = "b" if self.turn == "w" else "w"
+        self.color = self.color.opposite()
 
     def save_state(self):
         board_state: BoardState = self.get_state()

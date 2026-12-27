@@ -1,10 +1,12 @@
 from abc import ABC, abstractmethod
 from move import Move
+from color import Color
 
 
 class Piece(ABC):
     symbol: str
     offsets: list = []
+    color: Color
 
     def __init__(self, color: str):
         self.color = color

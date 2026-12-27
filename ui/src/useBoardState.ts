@@ -10,18 +10,18 @@ export function useBoardState() {
 
   useEffect(() => {
     const ws = new WebSocket("ws://localhost:8080");
+    const moveSound = new Audio("/public/move-piece.mp3");
 
-    ws.onopen = () => console.log("WebSocket connected");
-    ws.onerror = (error) => console.error("WebSocket error", error);
-    ws.onclose = () => console.log("WebSocket disconnected");
+    moveSound.volume = 0.5;
 
     ws.onmessage = (event) => {
-      console.log("Received:", event.data);
-
       const message = JSON.parse(event.data);
 
       if (message.type === "state_update") {
         setBoardState(message.state);
+
+        moveSound.currentTime = 0;
+        moveSound.play().catch(() => {});
       }
     };
 
