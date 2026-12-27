@@ -23,6 +23,17 @@ class Piece(ABC):
 class Pawn(Piece):
     symbol = "p"
 
+    def __init__(self, color: str):
+        super().__init__(color)
+        d = 1 if color == "w" else -1
+
+        self.offsets = [
+            (d, 0),
+            (2 * d, 0),
+            (d, -1),
+            (d, 1),
+        ]
+
     def can_move(self, move: Move) -> bool:
         return super().can_move()
 
@@ -53,6 +64,11 @@ class Knight(Piece):
 
 class Bishop(Piece):
     symbol = "b"
+    offsets = [
+        (dr * n, df * n)
+        for dr, df in [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+        for n in range(1, 8)
+    ]
 
     def can_move(self, move: Move) -> bool:
         return super().can_move()
@@ -63,6 +79,11 @@ class Bishop(Piece):
 
 class Rook(Piece):
     symbol = "r"
+    offsets = [
+        (dr * n, df * n)
+        for dr, df in [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        for n in range(1, 8)
+    ]
 
     def can_move(self, move: Move) -> bool:
         return super().can_move()
@@ -73,6 +94,7 @@ class Rook(Piece):
 
 class Queen(Piece):
     symbol = "q"
+    offsets = Bishop.offsets + Rook.offsets
 
     def can_move(self, move: Move) -> bool:
         return super().can_move()
@@ -83,6 +105,9 @@ class Queen(Piece):
 
 class King(Piece):
     symbol = "k"
+    offsets = [
+        (dr, df) for dr in range(-1, 2) for df in range(-1, 2) if (dr, df) != (0, 0)
+    ]
 
     def can_move(self, move: Move) -> bool:
         return super().can_move()
