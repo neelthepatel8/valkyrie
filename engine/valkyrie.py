@@ -11,7 +11,7 @@ class Valkyrie:
             for square in row:
                 if not square.piece or square.piece.color != color:
                     continue
-                pseudo_legal_moves.extend(square.get_all_pseudo_legal_moves())
+                pseudo_legal_moves.extend(board.get_all_pseudo_legal_moves(color))
 
         # check if move is valid with board in context:
         valid_pseudo_legal_moves = []

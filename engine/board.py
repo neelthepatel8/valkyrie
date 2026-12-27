@@ -82,7 +82,36 @@ class Board:
     def get_state(self) -> BoardState:
         return BoardState(self.fen())
 
+    def _sq(self, index: int) -> Square:
+        return self.board[index // 8][index % 8]
+
+    def get_all_pseudo_legal_moves(self, color: str) -> list[Move]:
+        filtered_squares = [
+            square
+            for row in self.board
+            for square in row
+            if square.piece and square.piece.color == color
+        ]
+
+        moves = []
+        for square in filtered_squares:
+            indexes = square.get_all_pseudo_legal_move_to_indexes()
+            for index in indexes:
+                moves.append(Move(square, self._sq(index)))
+
+        return moves
+
     def is_valid_pl_move(self, move: Move) -> bool:
+
+        # move has to begin from a piece
+        if not move.frm.piece:
+            return False
+
+        # fast exit if to square is empty, always possible
+        if not move.to.piece:
+            return True
+
+        # for now: if piece same then dont move, else fine.
         return move.frm.piece.color != move.to.piece.color
 
     def save_state(self):
