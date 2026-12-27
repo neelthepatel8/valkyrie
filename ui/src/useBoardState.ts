@@ -19,6 +19,7 @@ export function useBoardState() {
 
       if (message.type === "state_update") {
         setBoardState(message.state);
+        console.log(message.state);
 
         moveSound.currentTime = 0;
         moveSound.play().catch(() => {});

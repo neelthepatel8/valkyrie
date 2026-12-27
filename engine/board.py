@@ -109,21 +109,41 @@ class Board:
 
         return moves
 
-    def get_all_legal_moves(self, color: Color) -> list[Move]:
-        pass
-
     def _is_valid_pl_move(self, move: Move) -> bool:
+        piece = move.frm.piece
+        target = move.to.piece
 
-        # move has to begin from a piece
-        if not move.frm.piece:
+        if not piece:
             return False
 
-        # fast exit if to square is empty, always possible
-        if not move.to.piece:
-            return True
+        if target and target.color == piece.color:
+            return False
 
-        # for now: if piece same then dont move, else fine.
-        return move.frm.piece.color != move.to.piece.color
+        if piece.symbol != "n" and not self._is_path_clear(move):
+            return False
+
+        return True
+
+    def _is_path_clear(self, move: Move) -> bool:
+        r1, f1 = divmod(move.frm.index, 8)
+        r2, f2 = divmod(move.to.index, 8)
+
+        dr, df = r2 - r1, f2 - f1
+
+        # normalize direction to -1, 0, or 1
+        step_r = (dr > 0) - (dr < 0)
+        step_f = (df > 0) - (df < 0)
+
+        distance = max(abs(dr), abs(df))
+
+        for n in range(1, distance):
+            r = r1 + step_r * n
+            f = f1 + step_f * n
+
+            if self._sq(r * 8 + f).piece:
+                return False
+
+        return True
 
     def do_move_blindly(self, move: Move):
         move.to.piece = move.frm.piece

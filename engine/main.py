@@ -19,8 +19,6 @@ async def play_game_against_itself(ui: UI, engine: Valkyrie, board: Board):
         move = engine.best_move(board, board.color)
         board.do_move_blindly(move)
 
-        board.color = board.color.opposite()
-
         await ui.update(board.get_state())
         await asyncio.sleep(0.5)
 
