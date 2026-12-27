@@ -10,7 +10,7 @@ class Piece(ABC):
         self.color = color
 
     def fen(self) -> str:
-        return self.symbol.upper() if self.color == "white" else self.symbol
+        return self.symbol.upper() if self.color == "w" else self.symbol
 
     @abstractmethod
     def can_move(self, move: Move) -> bool: ...
@@ -33,7 +33,16 @@ class Pawn(Piece):
 class Knight(Piece):
     symbol = "n"
 
-    offsets = [15, 17, -15, -17, 6, 10, -6, -10]
+    offsets = [
+        (2, 1),
+        (2, -1),
+        (-2, 1),
+        (-2, -1),
+        (1, 2),
+        (1, -2),
+        (-1, 2),
+        (-1, -2),
+    ]
 
     def can_move(self, move: Move) -> bool:
         return super().can_move()

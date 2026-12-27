@@ -21,10 +21,14 @@ class UI:
 
     async def new_connection_handler(self, websocket: ServerConnection):
         self.ws = websocket
-        print("new websocket connection successful from: ", websocket.id)
+        print("Connected:", websocket.id)
 
-        async for message in self.ws:
-            print(message)
+        try:
+            async for message in websocket:
+                print(message)
+        finally:
+            if self.ws is websocket:
+                self.ws = None
 
     async def update(self, board_state: BoardState):
         if not self.ws:

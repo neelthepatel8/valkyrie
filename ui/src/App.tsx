@@ -1,14 +1,10 @@
 import React from "react";
-import data from "@shared/board_state.json";
 import {
   Chessboard,
   type ChessboardOptions,
   type PieceDataType,
 } from "react-chessboard";
-
-type BoardState = {
-  fen: string;
-};
+import { useBoardState } from "./useBoardState";
 
 type SquareRendererArgs = {
   piece: PieceDataType | null;
@@ -61,7 +57,7 @@ const customSquareRenderer = ({
 };
 
 export default function App() {
-  const boardState = data as BoardState;
+  const boardState = useBoardState();
   const chessboardOptions: ChessboardOptions = {
     position: boardState.fen,
     darkSquareStyle: { backgroundColor: "#739552" },

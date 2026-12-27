@@ -26,7 +26,16 @@ class Square:
         return f"{chr(ord('a') + index % 8)}{index // 8 + 1}"
 
     def get_all_pseudo_legal_move_to_indexes(self):
-        return [self.index + offset for offset in self.piece.offsets]
+        rank, file = divmod(self.index, 8)
+        indexes = []
+
+        for dr, df in self.piece.offsets:
+            r, f = rank + dr, file + df
+
+            if 0 <= r < 8 and 0 <= f < 8:
+                indexes.append(r * 8 + f)
+
+        return indexes
 
     def __repr__(self):
         return f"{self.id}"

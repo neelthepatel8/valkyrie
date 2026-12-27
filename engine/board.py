@@ -83,7 +83,7 @@ class Board:
         return BoardState(self.fen())
 
     def _sq(self, index: int) -> Square:
-        return self.board[index // 8][index % 8]
+        return self.board[7 - index // 8][index % 8]
 
     def get_all_pseudo_legal_moves(self, color: str) -> list[Move]:
         filtered_squares = [
@@ -93,15 +93,22 @@ class Board:
             if square.piece and square.piece.color == color
         ]
 
+        # print("filtered_squares: ", filtered_squares, len(filtered_squares))
+
         moves = []
         for square in filtered_squares:
-            indexes = square.get_all_pseudo_legal_move_to_indexes()
-            for index in indexes:
-                moves.append(Move(square, self._sq(index)))
+            for index in square.get_all_pseudo_legal_move_to_indexes():
+                if not 0 <= index < 64:
+                    continue
+                move = Move(square, self._sq(index))
+                if not self._is_valid_pl_move(move):
+                    continue
+
+                moves.append(move)
 
         return moves
 
-    def is_valid_pl_move(self, move: Move) -> bool:
+    def _is_valid_pl_move(self, move: Move) -> bool:
 
         # move has to begin from a piece
         if not move.frm.piece:
@@ -113,6 +120,12 @@ class Board:
 
         # for now: if piece same then dont move, else fine.
         return move.frm.piece.color != move.to.piece.color
+
+    def do_move_blindly(self, move: Move):
+        move.to.piece = move.frm.piece
+        move.frm.piece = None
+
+        self.turn = "b" if self.turn == "w" else "w"
 
     def save_state(self):
         board_state: BoardState = self.get_state()

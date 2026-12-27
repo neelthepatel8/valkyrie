@@ -13,6 +13,20 @@ COLORS = {
 }
 
 
+async def play_game_against_itself(ui: UI, engine: Valkyrie, board: Board):
+    current_color = board.turn
+
+    while True:
+        move = engine.best_move(board, current_color)
+        board.do_move_blindly(move)
+
+        current_color = "b" if current_color == "w" else "w"
+        board.turn = current_color
+
+        await ui.update(board.get_state())
+        await asyncio.sleep(0.5)
+
+
 async def main():
     ui = UI()
     await ui.setup()
@@ -49,6 +63,10 @@ async def main():
 
             case ["generate"]:
                 print("Usage: generate <white|black>")
+
+            case ["game"]:
+                print("Started Valkyrie vs Valkyrie, check UI!")
+                await play_game_against_itself(ui, engine, board)
 
             case ["exit"]:
                 print("engine> bye")
