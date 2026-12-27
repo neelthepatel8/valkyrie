@@ -10,3 +10,6 @@ class Square:
         self.id: str = id
         self.index: int = index
         self.piece: Piece = None
+
+    def get_all_pseudo_legal_moves(self):
+        return [offset + self.index for offset in self.piece.offsets]

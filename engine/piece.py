@@ -4,6 +4,7 @@ from move import Move
 
 class Piece(ABC):
     symbol: str
+    offsets: list = []
 
     def __init__(self, color: str):
         self.color = color
@@ -31,6 +32,8 @@ class Pawn(Piece):
 
 class Knight(Piece):
     symbol = "n"
+
+    offsets = [15, 17, -15, -17, 6, 10, -6, -10]
 
     def can_move(self, move: Move) -> bool:
         return super().can_move()
