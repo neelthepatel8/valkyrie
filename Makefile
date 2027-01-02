@@ -68,13 +68,13 @@ add-ui:
 
 # --- Running Services ---
 run:
-	@make -j2 run-engine run-ui
+	@$(PYTHON) scripts/dev.py both
 
 run-engine:
-	$(PYTHON) -m engine
+	@$(PYTHON) scripts/dev.py engine
 
 run-ui:
-	$(NPM) run dev
+	@$(PYTHON) scripts/dev.py ui
 
 # --- Testing ---
 test:

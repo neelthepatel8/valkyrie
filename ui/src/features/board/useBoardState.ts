@@ -1,39 +1,59 @@
 import { useEffect, useRef, useState } from "react";
-import data from "@shared/board_state.json";
 import type { ScoreState, StateUpdate } from "./types";
 
 export function useBoardState() {
-  const [boardState, setBoardState] = useState(data);
-  const [scoreState, setScoreState] = useState<ScoreState>({
-    current: [0, 0],
-    previous: null,
-  });
+  const [game, setGame] = useState<{
+    boardState: StateUpdate["state"];
+    scoreState: ScoreState;
+  } | null>(null);
   const socket = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    const ws = new WebSocket("ws://localhost:8080");
     const moveSound = new Audio("/move-piece.mp3");
+    let retry: number | undefined;
 
-    socket.current = ws;
+    function connect() {
+      const ws = new WebSocket("ws://localhost:8080");
+      socket.current = ws;
+      let lastFen: string | undefined;
 
-    ws.onmessage = (event) => {
-      const message: StateUpdate = JSON.parse(event.data);
+      ws.onopen = () => {
+        if (socket.current === ws) ws.send(JSON.stringify({ type: "hello" }));
+      };
 
-      if (message.type === "state_update") {
-        setBoardState(message.state);
-        setScoreState((prev) => ({
-          current: message.scores,
-          previous: prev.current,
+      ws.onmessage = (event) => {
+        if (socket.current !== ws) return;
+        const message: StateUpdate = JSON.parse(event.data);
+        if (message.type !== "state_update") return;
+
+        setGame((prev) => ({
+          boardState: message.state,
+          scoreState: {
+            current: message.scores,
+            previous: prev?.scoreState.current ?? null,
+          },
         }));
 
-        moveSound.currentTime = 0;
-        moveSound.play().catch(() => {});
-      }
-    };
+        if (lastFen && lastFen !== message.state.fen) {
+          moveSound.currentTime = 0;
+          moveSound.play().catch(() => {});
+        }
+        lastFen = message.state.fen;
+      };
 
+      ws.onclose = () => {
+        if (socket.current !== ws) return;
+        socket.current = null;
+        setGame(null);
+        retry = window.setTimeout(connect, 1000);
+      };
+    }
+
+    connect();
     return () => {
+      window.clearTimeout(retry);
+      socket.current?.close();
       socket.current = null;
-      ws.close();
     };
   }, []);
 
@@ -43,5 +63,17 @@ export function useBoardState() {
     }
   };
 
-  return { boardState, scoreState, play };
+  const pause = () => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(JSON.stringify({ type: "pause_game" }));
+    }
+  };
+
+  const reset = () => {
+    if (socket.current?.readyState === WebSocket.OPEN) {
+      socket.current.send(JSON.stringify({ type: "reset" }));
+    }
+  };
+
+  return { game, play, pause, reset };
 }

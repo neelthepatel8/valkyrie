@@ -21,7 +21,9 @@ export function Button({
     size !== "md" && `btn-${size}`,
     fullWidth && "btn-full",
     className,
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return <button {...props} type={type} className={classes} />;
 }

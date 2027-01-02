@@ -60,10 +60,21 @@ const customSquareRenderer = ({
 };
 
 export function BoardPage() {
-  const { boardState, scoreState, play } = useBoardState();
+  const { game, play, pause, reset } = useBoardState();
   const [showIndices, setShowIndices] = useState(true);
+
+  if (!game) {
+    return (
+      <main className="board-page">
+        <p role="status">Connecting to the engine…</p>
+      </main>
+    );
+  }
+
+  const { boardState, scoreState } = game;
   const chessboardOptions: ChessboardOptions = {
     position: boardState.fen,
+    allowDragging: false,
     darkSquareStyle: { backgroundColor: "#739552" },
     lightSquareStyle: { backgroundColor: "#EBECD0" },
     boardStyle: { borderRadius: "5px" },
@@ -77,7 +88,13 @@ export function BoardPage() {
         <Chessboard options={chessboardOptions} />
         <div className="board-controls">
           <Button variant="play" fullWidth onClick={play}>
-            ▶ Play Game
+            Play
+          </Button>
+          <Button variant="play" fullWidth onClick={pause}>
+            Pause
+          </Button>
+          <Button variant="play" fullWidth onClick={reset}>
+            Reset
           </Button>
           <label>
             <input
