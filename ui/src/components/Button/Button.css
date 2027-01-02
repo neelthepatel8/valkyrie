@@ -1,0 +1,177 @@
+.btn:where(:not(.btn-play)) {
+  --vk-btn-height: var(--vk-control-height);
+  --vk-btn-padding: var(--vk-space-4);
+  --vk-btn-font-size: 1rem;
+  --vk-btn-fill: linear-gradient(165deg, #454f52, var(--vk-color-surface));
+  --vk-btn-fill-hover: linear-gradient(165deg, #535f62, #414a4e);
+  --vk-btn-edge: #22282a;
+  --vk-btn-rim: #ffffff24;
+
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--vk-space-2);
+  min-height: var(--vk-btn-height);
+  max-width: 100%;
+  padding: var(--vk-space-2) var(--vk-btn-padding);
+  border: 1px solid var(--vk-btn-rim);
+  border-radius: var(--vk-radius-control);
+  background: var(--vk-btn-fill);
+  color: var(--vk-color-text);
+  box-shadow: 0 3px 0 var(--vk-btn-edge), 0 5px 10px #0003;
+  font: var(--vk-font-weight-strong) var(--vk-btn-font-size)/1.2 var(--vk-font-ui);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--vk-motion-fast), transform var(--vk-motion-fast),
+    box-shadow var(--vk-motion-fast);
+}
+
+.btn-primary {
+  --vk-btn-fill: linear-gradient(165deg, var(--vk-color-accent-light), var(--vk-color-accent));
+  --vk-btn-fill-hover: linear-gradient(165deg, #2a806e, #277462);
+  --vk-btn-edge: var(--vk-color-accent-dark);
+}
+
+.btn-secondary {
+  --vk-btn-fill: linear-gradient(165deg, #454f52, var(--vk-color-surface));
+  --vk-btn-fill-hover: linear-gradient(165deg, #535f62, #414a4e);
+}
+
+.btn-lg {
+  --vk-btn-height: var(--vk-control-height-large);
+  --vk-btn-padding: var(--vk-space-5);
+  --vk-btn-font-size: 1.125rem;
+}
+
+.btn-sm {
+  --vk-btn-height: var(--vk-control-height-small);
+  --vk-btn-padding: var(--vk-space-3);
+  --vk-btn-font-size: 0.875rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .btn:not(.btn-play):not(:disabled):hover {
+    background: var(--vk-btn-fill-hover);
+  }
+}
+
+.btn:not(.btn-play):not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--vk-btn-edge), 0 2px 4px #0003;
+}
+
+.btn:not(.btn-play):focus-visible {
+  outline: 2px solid var(--vk-color-focus);
+  outline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .btn:not(.btn-play):not(:disabled):active {
+    transform: none;
+  }
+}
+
+.btn-play {
+  --borderRadius: 0.625rem;
+  --buttonHeight: 4rem;
+  --buttonPaddings: 0 1rem;
+  --columnGap: 0.5rem;
+  --fontSize: 1.375rem;
+  --fontWeight: 800;
+  font-family: "Chess Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  --cc-bg-color: linear-gradient(
+    180deg,
+    var(--color-green-300) 0%,
+    var(--color-green-400) 100%
+  );
+  --cc-bg-color-hover:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-green-200), transparent 50%) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-green-300) 0%,
+      var(--color-green-400) 100%
+    );
+  --cc-bg-box-shadow:
+    inset 0 0.0625rem 0 0
+      color-mix(in srgb, var(--color-green-200), transparent 60%),
+    inset 0 -0.0625rem 0 0 var(--color-green-500),
+    inset 0 0.125rem 0.25rem 0
+      color-mix(in srgb, var(--color-green-200), transparent 50%),
+    inset 0 -0.125rem 0.25rem 0
+      color-mix(in srgb, var(--color-green-500), transparent 50%),
+    0 0.0625rem 0.125rem 0 var(--color-transparent-black-14),
+    0 0.125rem 0.25rem 0 var(--color-transparent-black-10);
+  --cc-bg-box-shadow-hover:
+    inset 0 0.0625rem 0 0
+      color-mix(in srgb, var(--color-green-100), transparent 60%),
+    inset 0 0.125rem 0.25rem 0
+      color-mix(in srgb, var(--color-green-200), transparent 50%),
+    inset 0 -0.0625rem 0 0 var(--color-green-500),
+    inset 0 -0.125rem 0.25rem 0
+      color-mix(in srgb, var(--color-green-500), transparent 50%),
+    0 0.0625rem 0.125rem 0 var(--color-transparent-black-14),
+    0 0.125rem 0.25rem 0 var(--color-transparent-black-10);
+
+  --maxWidth: 100%;
+  --textColor: var(--color-neutrals-white);
+  --textColorHover: var(--color-neutrals-white);
+  --iconColor: var(--textColor);
+  --iconColorHover: var(--textColorHover);
+  --buttonTextShadow: var(--color-transparent-black-20);
+  appearance: none;
+  align-items: center;
+  background: var(--cc-bg-color);
+  border: 0;
+  border-radius: var(--borderRadius);
+  box-shadow: var(--cc-bg-box-shadow);
+  color: var(--textColor);
+  column-gap: var(--columnGap);
+  cursor: pointer;
+  display: inline-grid;
+  font-size: var(--fontSize);
+  font-weight: var(--fontWeight, 600);
+  grid-auto-flow: column;
+  justify-content: center;
+  line-height: 1.1428;
+  max-width: var(--maxWidth);
+  min-height: var(--buttonHeight);
+  overflow: hidden;
+  padding: var(--buttonPaddings);
+  text-align: center;
+  text-shadow: 0 0.0625rem 0 var(--buttonTextShadow);
+  touch-action: manipulation;
+  word-break: break-word;
+}
+
+.btn-play:enabled:hover {
+  background: var(--cc-bg-color-hover);
+  box-shadow: var(--cc-bg-box-shadow-hover);
+  color: var(--textColorHover);
+}
+
+.btn-play:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}

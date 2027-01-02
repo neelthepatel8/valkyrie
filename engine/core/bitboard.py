@@ -1,8 +1,7 @@
-import json
 from itertools import batched
-from pathlib import Path
-from board_state import BoardState
-from move import Move
+
+from .board_state import BoardState
+from .move import Move
 
 
 def sb(x: int, i: int) -> int:
@@ -173,12 +172,7 @@ class Board:
         print(from_index, to_index)
 
     def save_state(self):
-        board_state: BoardState = self.get_state()
-
-        path = Path(__file__).resolve().parent.parent / "shared" / "board_state.json"
-
-        with path.open("w") as f:
-            json.dump(board_state.raw(), f, indent=4)
+        self.get_state().save()
 
     def is_move_possible(self, move: Move) -> bool:
         # get piece at move.frm square.

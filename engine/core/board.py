@@ -1,11 +1,8 @@
-import json
-from itertools import batched
-from pathlib import Path
-from board_state import BoardState
-from square import Square
-from move import Move
-from piece import PieceTypes
-from color import Color
+from .board_state import BoardState
+from .color import Color
+from .move import Move
+from .piece import PieceTypes
+from .square import Square
 
 
 def algebraic_to_index(alg: str):
@@ -152,9 +149,4 @@ class Board:
         self.color = self.color.opposite()
 
     def save_state(self):
-        board_state: BoardState = self.get_state()
-
-        path = Path(__file__).resolve().parent.parent / "shared" / "board_state.json"
-
-        with path.open("w") as f:
-            json.dump(board_state.raw(), f, indent=4)
+        self.get_state().save()

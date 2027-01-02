@@ -1,11 +1,9 @@
 from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from piece import Piece
-
-
-from move import Move
+    from .piece import Piece
 
 
 class Square:

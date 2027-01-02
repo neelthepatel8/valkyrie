@@ -1,23 +1,23 @@
-from websockets.asyncio.server import serve, ServerConnection
-from board_state import BoardState
 import json
 
+from websockets.asyncio.server import ServerConnection, serve
 
-class UI:
+from engine.core import BoardState
+
+
+class GameServer:
     def __init__(self, host="localhost", port=8080):
         self.host = host
         self.port = port
-        self.ws: ServerConnection = None
+        self.ws: ServerConnection | None = None
+        self.on_play = None
 
-    async def setup(self):
-        self.server = await serve(
+    def serve(self):
+        return serve(
             self.new_connection_handler,
             self.host,
             self.port,
         )
-
-    async def run(self):
-        await self.server.serve_forever()
 
     async def new_connection_handler(self, websocket: ServerConnection):
         self.ws = websocket
@@ -25,12 +25,15 @@ class UI:
 
         try:
             async for message in websocket:
-                print(message)
+                data = json.loads(message)
+
+                if data.get("type") == "start_game" and self.on_play:
+                    self.on_play()
         finally:
             if self.ws is websocket:
                 self.ws = None
 
-    async def update(self, board_state: BoardState):
+    async def update(self, board_state: BoardState, white_score: int, black_score: int):
         if not self.ws:
             print(
                 "UI is not connected to a frontend yet, please connect a new websocket connection. "
@@ -38,5 +41,11 @@ class UI:
             return
 
         await self.ws.send(
-            json.dumps({"type": "state_update", "state": board_state.raw()})
+            json.dumps(
+                {
+                    "type": "state_update",
+                    "state": board_state.raw(),
+                    "scores": [white_score, black_score],
+                }
+            )
         )

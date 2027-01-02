@@ -12,6 +12,7 @@
 		"moduleResolution": "bundler",
 		"resolveJsonModule": true,
 		"paths": {
+			"@/*": ["./src/*"],
 			"@shared/*": ["../shared/*"]
 		},
 		"allowImportingTsExtensions": true,

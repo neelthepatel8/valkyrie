@@ -71,11 +71,11 @@ run:
 	@make -j2 run-engine run-ui
 
 run-engine:
-	$(PYTHON) engine/main.py
+	$(PYTHON) -m engine
 
 run-ui:
 	$(NPM) run dev
 
 # --- Testing ---
 test:
-	$(VENV)/bin/pytest
+	$(PYTHON) -m unittest discover -s engine/tests -v

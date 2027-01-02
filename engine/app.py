@@ -1,8 +1,8 @@
 import asyncio
-from board import Board
-from UI import UI
-from valkyrie import Valkyrie
-from color import Color
+
+from engine.core import Board, Color
+from engine.server import GameServer
+from engine.strategy import Evaluator, Valkyrie
 
 START_FEN = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RRRQKBNR b KQkq e3 0 1"
 
@@ -14,32 +14,49 @@ COLORS = {
 }
 
 
-async def play_game_against_itself(ui: UI, engine: Valkyrie, board: Board):
+async def play_game_against_itself(
+    ui: GameServer, engine: Valkyrie, board: Board, evaluator: Evaluator
+):
     while True:
         move = engine.best_move(board, board.color)
         board.do_move_blindly(move)
 
-        await ui.update(board.get_state())
+        w_score, b_score = evaluator.evaluate(board)
+
+        await ui.update(board.get_state(), w_score, b_score)
         await asyncio.sleep(0.5)
 
 
 async def main():
-    ui = UI()
-    await ui.setup()
+    ui = GameServer()
+    async with ui.serve():
+        await run_session(ui)
 
+
+async def run_session(ui: GameServer):
     board = Board()
     board.load_from_fen(START_FEN)
 
     engine = Valkyrie()
+    evaluator = Evaluator()
+    game_task = None
 
-    # thread-1
-    server_thread = asyncio.create_task(ui.run())
+    def start_game():
+        nonlocal game_task
+
+        if game_task is None or game_task.done():
+            game_task = asyncio.create_task(
+                play_game_against_itself(ui, engine, board, evaluator)
+            )
+
+    ui.on_play = start_game
 
     while True:
-        # thread-2
-        command = await asyncio.to_thread(input, "engine> ")
+        try:
+            command = await asyncio.to_thread(input, "engine> ")
+        except EOFError:
+            break
 
-        # whenever thread 2 returns we are here=
         match command.split():
             case ["fen"]:
                 print("engine> ", board.fen())
@@ -62,14 +79,13 @@ async def main():
 
             case ["game"]:
                 print("Started Valkyrie vs Valkyrie, check UI!")
-                await play_game_against_itself(ui, engine, board)
+                start_game()
 
             case ["exit"]:
                 print("engine> bye")
                 break
-        # need to be okay with the fact that this ONLY runs when a command is run
-        await ui.update(board.get_state())
+        await ui.update(board.get_state(), *evaluator.evaluate(board))
 
-
-if __name__ == "__main__":
-    asyncio.run(main())
+    if game_task is not None:
+        game_task.cancel()
+        await asyncio.gather(game_task, return_exceptions=True)

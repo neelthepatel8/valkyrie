@@ -30,3 +30,25 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## UI styles
+
+The application imports `src/styles/tokens.css` and `src/styles/components.css`
+through `src/index.css`. No CSS framework or external font is required.
+
+```tsx
+import { Button } from "./components/Button";
+
+<Button size="lg" fullWidth onClick={handleClick}>
+  Play Computer
+</Button>
+
+<Button variant="secondary" size="sm" disabled>
+  Waiting…
+</Button>
+```
+
+Native buttons can also use the same classes:
+`btn btn-primary btn-lg btn-full`. Choose a variant (`btn-primary` or
+`btn-secondary`), a size (`btn-sm`, default, or `btn-lg`), and optionally
+`btn-full`. The component supports standard button props.

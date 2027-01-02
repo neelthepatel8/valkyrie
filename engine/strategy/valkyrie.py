@@ -1,6 +1,6 @@
 import random
-from board import Board
-from move import Move
+
+from engine.core import Board, Move
 
 
 class Valkyrie:
@@ -11,5 +11,6 @@ class Valkyrie:
     ) -> Move:
 
         moves = board.get_all_pseudo_legal_moves(color)
+
         # for now return a random move from this
         return random.choice(moves)

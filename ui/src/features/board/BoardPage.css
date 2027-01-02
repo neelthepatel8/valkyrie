@@ -1,0 +1,29 @@
+.board-page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--vk-space-4);
+}
+
+.board-panel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  width: min(90vw, max(240px, calc(100dvh - 6rem)));
+}
+
+.board-controls {
+  grid-column: 2;
+  justify-self: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: center;
+  max-width: 25rem;
+  width: 100%;
+}
+
+.board-panel[data-show-indices="false"] .square-index {
+  display: none;
+}

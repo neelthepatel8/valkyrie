@@ -1,0 +1,93 @@
+:root {
+  --color-green-100: #d5eaa3;
+  --color-green-200: #a3d160;
+  --color-green-300: #81b64c;
+  --color-green-400: #5d9948;
+  --color-green-500: #45753c;
+  --color-transparent-black-10: rgb(0 0 0 / 10%);
+  --color-transparent-black-14: rgb(0 0 0 / 14%);
+  --color-transparent-black-20: rgb(0 0 0 / 20%);
+  --color-neutrals-white: #fff;
+  --color-gray-800: #302e2b;
+}
+
+body {
+  --color-bg-surface: var(--color-gray-800);
+  --color-bg-secondary: var(--color-transparent-black-20);
+  --color-bg-tertiary: var(--color-transparent-black-14);
+  --color-bg-quaternary: var(--color-transparent-black-18);
+  --color-bg-opaque: var(--color-gray-900);
+  --color-bg-opaque-lighter: var(--color-gray-800);
+  --color-bg-subtle: var(--color-transparent-white-10);
+  --color-bg-subtler: var(--color-transparent-white-5);
+  --color-bg-subtlest: var(--color-transparent-white-2);
+  --color-bg-input: var(--color-transparent-white-8);
+  --color-bg-overlay-board: color-mix(
+    in srgb,
+    var(--color-gray-800) 65%,
+    transparent
+  );
+  --color-bg-panel: color-mix(in srgb, var(--color-gray-900) 75%, transparent);
+  --color-bg-neutral: var(--color-transparent-white-72);
+  --color-bg-secondary-alt: var(--color-transparent-black-20);
+  --color-bg-container-dark: var(--color-transparent-black-20);
+  --color-bg-container-light: var(--color-transparent-white-8);
+  --color-bg-toaster: var(--color-gray-700);
+  --color-bg-speech: var(--color-neutrals-white);
+  --color-bg-selected: var(--color-transparent-white-40);
+  --color-bg-item-hovered: var(--color-transparent-black-20);
+  --color-bg-item-new: color-mix(
+    in srgb,
+    var(--color-slate-200) 20%,
+    transparent
+  );
+  --color-bg-subtle-hovered: var(--color-transparent-white-14);
+  --color-bg-draw: var(--color-transparent-white-72);
+  --color-bg-black-eval: var(--color-transparent-white-10);
+  --color-bg-draw-eval: var(--color-transparent-white-25);
+  --color-bg-white-eval: var(--color-transparent-white-95);
+  --color-bg-white-eval-opaque: var(--color-gray-100);
+  --color-bg-bronze: var(--color-skin-300);
+  --color-bg-silver: var(--color-gray-400);
+  --color-bg-gold: var(--color-gold-200);
+  --color-bg-membership-diamond: var(--color-blue-400);
+  --color-bg-membership-gold: var(--color-gray-700);
+  --color-bg-membership-moderator: color-mix(
+    in srgb,
+    var(--color-slate-300) 20%,
+    transparent
+  );
+  --color-bg-membership-platinum: color-mix(
+    in srgb,
+    var(--color-slate-200) 20%,
+    transparent
+  );
+  --color-bg-membership-staff: var(--color-green-600);
+  --color-bg-progress-current: var(--color-transparent-white-25);
+  --color-bg-progress-track: var(--color-transparent-white-10);
+  --color-bg-gradient-modal: linear-gradient(
+    180deg,
+    var(--color-gray-800) 0%,
+    color-mix(in oklab, transparent, var(--color-neutrals-black) 8%) 100%
+  );
+  --color-bg-gradient-top: var(--color-transparent-black-30);
+  --color-bg-gradient-bottom: color-mix(
+    in srgb,
+    var(--color-neutrals-black) 0%,
+    transparent
+  );
+
+  --globalAccentBackground: var(--color-transparent-white-14);
+  --globalSecondaryAccentBackground: var(--color-transparent-white-5);
+  --globalSiteBackground: var(--color-gray-800);
+  --subtleButtonBackground: rgba(255, 255, 255, 0.16);
+  --globalColorThemeBlueToWhite: var(--color-neutrals-white);
+  --globalColorThemeBlueToMid: var(--color-transparent-white-72);
+  --globalColorThemeBlueToMidHover: var(--color-transparent-white-85);
+  --globalColorThemeBlueToHigh: var(--color-transparent-white-85);
+  --globalColorThemeBlueToHighHover: var(--color-neutrals-white);
+  --globalColorNeutral50: var(--color-transparent-black-10);
+  --globalColorNeutral100: var(--color-transparent-black-20);
+  --globalColorNeutral200: rgba(0, 0, 0, 0.4);
+  --globalOverlayBackground: var(--color-gray-900);
+}

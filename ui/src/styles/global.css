@@ -1,0 +1,13 @@
+@import "./tokens.css";
+@import "./colors.css";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-surface);
+  color: var(--vk-color-text);
+  font-family: var(--vk-font-ui);
+}
